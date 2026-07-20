@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FANTASIA - TRIGRAMA_IV LA_MENTIRA_COMO_FANTASIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #ffffff; --text-color: #000000; --accent-color: #555555; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; font-family: 'Lato', sans-serif; -webkit-font-smoothing: antialiased; }
+
+        .page-wrapper { 
+            width: 100%; min-height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; padding: 60px 20px; 
+            box-sizing: border-box; position: relative;
+            counter-increment: pageCounter;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .page-number {
+            display: none; 
+            position: absolute; bottom: 30px; right: 40px;
+            font-size: 0.7rem; letter-spacing: 2px; color: #999;
+        }
+
+        .content-box { width: 100%; max-width: 650px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+        
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; letter-spacing: 2px; margin-bottom: 5px; text-transform: uppercase; font-weight: 400; }
+        h3 { font-family: 'Lato', sans-serif; font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; color: var(--accent-color); }
+        
+        .img-box { width: 90%; margin-bottom: 30px; cursor: pointer; }
+        img { width: 100%; height: auto; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+
+        .narrative-text { 
+            width: 90%; 
+            font-family: 'Playfair Display', serif; 
+            font-style: italic; 
+            line-height: 1.8; 
+            color: #333; 
+            text-align: left; 
+            border-left: 2px solid #eee; 
+            padding-left: 25px; 
+            box-sizing: border-box; 
+            font-size: 1.1rem; 
+            white-space: normal; 
+            margin: 0 auto 40px auto;
+            display: block;
+        }
+
+        .full-text-section {
+            width: 90%;
+            text-align: left;
+        }
+        .full-text-section h4 {
+            font-family: 'Lato', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .full-text-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: #222;
+            font-style: italic;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: #000;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .nota-curatorial { width: 90%; text-align: left; border-top: 1px solid #eee; padding-top: 40px; }
+        .nota-curatorial-content { font-family: 'Lato', sans-serif; font-size: 0.85rem; line-height: 1.8; color: #333; text-align: justify; hyphens: auto; }
+
+        .tecnica-info {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dotted #ccc;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #666;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        #visor-master {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff; z-index: 3000; justify-content: center; align-items: center;
+        }
+        .visor-ui-container { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+        #img-visor { max-width: 90%; max-height: 75vh; object-fit: contain; }
+        .visor-btn { background: none; border: none; font-size: 2.5rem; cursor: pointer; color: #000; padding: 30px; position: absolute; top: 50%; transform: translateY(-50%); }
+        .prev-btn { left: 20px; } .next-btn { right: 20px; }
+        .close-btn { position: absolute; bottom: 40px; right: 40px; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; background: #000; color: #fff; border: none; padding: 15px 25px; cursor: pointer; z-index: 3100; }
+        .visor-counter { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: #999; }
+
+        footer { border-top: 1px solid #eee; padding-top: 30px; font-family: 'Lato', sans-serif; font-size: 0.7rem; color: #555; line-height: 2.2; letter-spacing: 1px; text-align: center; width: 100%; }
+        footer a { color: #000; text-decoration: none; border-bottom: 1px solid #ccc; }
+        .pdf-trigger { background: #000; color: #fff; border: none; padding: 15px 35px; cursor: pointer; letter-spacing: 2px; font-size: 0.65rem; text-transform: uppercase; margin-top: 30px; margin-bottom: 20px; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            #visor-master, .pdf-trigger { display: none !important; }
+            .page-number { display: block !important; }
+            .page-number::after { content: counter(pageCounter); }
+            .page-wrapper { height: 100vh !important; min-height: 100vh !important; display: flex !important; padding: 0 !important; overflow: hidden !important; }
+            .content-box { max-width: 90% !important; width: 90% !important; margin: 0 auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="visor-master">
+    <div class="visor-ui-container">
+        <button class="visor-btn prev-btn" onclick="cambiarImagen(-1)">&#10094;</button>
+        <img id="img-visor" src="" alt="Trigrama">
+        <button class="visor-btn next-btn" onclick="cambiarImagen(1)">&#10095;</button>
+        <div id="visor-info" class="visor-counter">Imagen 1 / 4</div>
+        <button class="close-btn" onclick="cerrarVisor()">Volver</button>
+    </div>
+</div>
+
+<div class="container" style="counter-reset: pageCounter;">
+    
+    <section class="page-wrapper">
+        <div class="page-number"></div>
+        <div class="content-box">
+            <div class="img-box" style="box-shadow: none;" onclick="abrirVisor(1)">
+                <img src="portada.jpg" alt="La Mentira como Fantasía">
+            </div>
+            <h2>LA MENTIRA COMO FANTASÍA</h2>
+            <h3>Trigrama IV</h3>
+        </div>
+    </section>
+
+    <section class="page-wrapper">
+        <div class="page-number"></div>
+        <div class="content-box">
+            <div class="img-box" onclick="abrirVisor(2)"><img src="image1.jpg"></div>
+            <div class="narrative-text">“Qué pesada es la mentira que se tapa con las manos en los ojos,”</div>
+        </div>
+    </section>
+    
+    <section class="page-wrapper">
+        <div class="page-number"></div>
+        <div class="content-box">
+            <div class="img-box" onclick="abrirVisor(3)"><img src="image2.jpg"></div>
+            <div class="narrative-text">“cuando se ha sufrido el miedo que nos amenaza a todos.”</div>
+        </div>
+    </section>
+    
+    <section class="page-wrapper">
+        <div class="page-number"></div>
+        <div class="content-box">
+            <div class="img-box" onclick="abrirVisor(4)"><img src="image3.jpg"></div>
+            <div class="narrative-text">“Concédeme una noche.”</div>
+        </div>
+    </section>
+
+    <section class="page-wrapper">
+        <div class="page-number"></div>
+        <div class="content-box">
+            <div class="full-text-section">
+                <h4>La Mentira como Fantasía</h4>
+                <div class="full-text-content">
+                    <p>Qué pesada es la mentira que se tapa con las manos en los ojos,</p>
+                    <p>cuando se ha sufrido el miedo que nos amenaza a todos.</p>
+                    <p>Concédeme una noche.</p>
+                    <div class="signature">Daniel Remeseiro</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-wrapper" style="page-break-after: avoid; break-after: auto;">
+        <div class="page-number"></div>
+        <div class="content-box">
+            <div class="nota-curatorial">
+                <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; text-align: center;">Nota Curatorial: La Mentira de la Fantasía</h4>
+                <div class="nota-curatorial-content">
+                    <p>En el <strong>Trigrama IV</strong>, la imagen se desprende de su compromiso con la realidad para explorar el refugio de la mentira. A través de la técnica BULD, las figuras pierden sus contornos, convirtiéndose en espectros de una verdad que se resiste a ser fijada. La «mentira» no se presenta aquí como un engaño malicioso, sino como una estructura de supervivencia: una fantasía necesaria para mitigar el peso de una existencia que, a menudo, nos sobrepasa.</p>
+                    
+                    <p>El barrido fotográfico y la desmaterialización de los rostros actúan como las manos que velan la mirada. Existe una tensión palpable entre el deseo de ser visto y el temor a ser descubierto en plena vulnerabilidad. La atmósfera sepia y el desenfoque cinético sugieren un tiempo suspendido, una noche concedida donde la distorsión de las formas permite, paradójicamente, una libertad emocional que la lucidez del día nos niega.</p>
+                    
+                    <div class="tecnica-info">
+                        <strong>PROYECTO BULD · FANTASIA · TRIGRAMA IV · LA MENTIRA COMO FANTASÍA</strong>  Es un mecanismo de defensa contra el "miedo que nos amenaza".<br><br>
+                        SONY ILCE-6000 | 16-50mm | MODO BULB Obturador Modo B
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+                <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a> | 
+                <a href="https://wa.me/34686419013" target="_blank">WhatsApp</a>
+                <br>
+                <span style="text-transform: uppercase; font-weight: 700;">© Daniel Remeseiro · PROYECTO BULD </span><br>
+                A Coruña · Julio 2026
+            </footer>
+            <button class="pdf-trigger" onclick="window.print()">Generar PDF Maestro</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    let indice = 1;
+    const totalImagenes = 4;
+    const nombresArchivos = ['portada.jpg', 'image1.jpg', 'image2.jpg', 'image3.jpg'];
+
+    function abrirVisor(n) {
+        indice = n; actualizarVisor();
+        document.getElementById('visor-master').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    function cerrarVisor() {
+        document.getElementById('visor-master').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    function cambiarImagen(n) {
+        indice += n;
+        if (indice > totalImagenes) indice = 1;
+        if (indice < 1) indice = totalImagenes;
+        actualizarVisor();
+    }
+    function actualizarVisor() {
+        document.getElementById('img-visor').src = nombresArchivos[indice - 1];
+        document.getElementById('visor-info').innerText = 'Imagen ' + indice + ' / ' + totalImagenes;
+    }
+</script>
+
+</body>
+</html>
